@@ -1,0 +1,80 @@
+stock,date,check,detail,status,action
+ALL,ALL,MISSING_Date,0 missing,PASS,
+ALL,ALL,MISSING_Stock,0 missing,PASS,
+ALL,ALL,MISSING_Open,0 missing,PASS,
+ALL,ALL,MISSING_High,0 missing,PASS,
+ALL,ALL,MISSING_Low,0 missing,PASS,
+ALL,ALL,MISSING_Close,0 missing,PASS,
+ALL,ALL,MISSING_Volume,0 missing,PASS,
+ALL,ALL,MISSING_Dividends,0 missing,PASS,
+ALL,ALL,MISSING_Stock Splits,0 missing,PASS,
+ALL,ALL,MISSING_is_holiday_marker,0 missing,PASS,
+MULTIPLE,MULTIPLE,MISSING_VALUE,outlier_flag: 120137 missing,FAIL,Investigate
+ALL,ALL,FULL_DUPLICATES,0 full duplicates,PASS,
+ALL,ALL,DATE_STOCK_DUPLICATES,0 Date+Stock duplicates,PASS,
+ALL,ALL,INFINITE_VALUES,0 infinite values in price cols,PASS,
+ALL,ALL,NEGATIVE_VOLUME,0 negative-volume rows,PASS,
+ALL,ALL,ZERO_VOLUME,1240 zero-volume rows (holiday markers expected),WARNING,Flagged
+ADANIENT.NS,2004-01-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ASIANPAINT.NS,2002-12-25,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+AXISBANK.NS,2003-11-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+AXISBANK.NS,2004-02-02,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+BAJFINANCE.NS,2004-11-15,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HDFCBANK.NS,2004-04-09,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2001-04-13,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2001-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2001-08-22,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2002-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2002-10-15,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2002-11-19,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2003-02-13,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2004-02-02,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2004-03-02,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2004-04-09,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2005-07-28,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+HINDUNILVR.NS,2005-11-04,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ICICIBANK.NS,2003-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2000-04-14,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2001-10-02,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2001-11-16,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2002-08-15,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2003-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2004-01-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2004-04-09,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2004-04-14,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2008-11-27,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+INFY.NS,2009-04-30,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2001-01-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2001-08-22,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2001-11-16,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2002-03-25,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2002-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2002-08-15,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2002-10-02,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2002-11-06,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2002-12-25,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2003-04-18,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2003-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ITC.NS,2004-11-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+LT.NS,2002-11-06,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+LT.NS,2004-04-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+MARUTI.NS,2004-04-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+RELIANCE.NS,2001-04-13,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+RELIANCE.NS,2001-11-16,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+RELIANCE.NS,2002-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+RELIANCE.NS,2002-11-19,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+SBIN.NS,2000-05-01,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+SBIN.NS,2001-08-15,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+SBIN.NS,2002-10-02,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+SBIN.NS,2005-11-04,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+SUNPHARMA.NS,2004-04-09,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+TCS.NS,2002-10-15,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+TCS.NS,2003-03-14,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+TCS.NS,2003-03-21,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+TCS.NS,2004-11-15,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+TCS.NS,2004-11-26,MISSED_HOLIDAY,Flat OHLC + Volume=0 but is_holiday_marker=NO,WARNING,FLAG
+ADANIENT.NS,2003-09-04,CORPORATE_ACTION,"Large dividend (Div=1.4542, 2104.1% of prev_close) explains drop",PASS,RETAINED_corporate_action
+ADANIENT.NS,2004-06-28,CORPORATE_ACTION,"Large dividend (Div=1.9390, 143.0% of prev_close) explains drop",PASS,RETAINED_corporate_action
+LT.NS,2006-09-27,EXTREME_RETURN,"Return=-50.6% — >50% single day, no corporate action recorded",WARNING,FLAGGED_analyst_review
+LT.NS,2006-09-28,CORPORATE_ACTION,Stock split recorded (ratio=2.0000) — price drop consistent with split,PASS,RETAINED_corporate_action
+ULTRACEMCO.NS,2004-08-24,EXTREME_RETURN,"Return=-75.6% — >50% single day, no corporate action recorded",WARNING,FLAGGED_analyst_review

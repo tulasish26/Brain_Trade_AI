@@ -1,0 +1,87 @@
+=================================================================
+  BRAINTRADE AI — DATA CLEANING & AUDIT SUMMARY
+=================================================================
+
+  Generated : 2026-12-02 17:19:04
+  Input     : stock_price_f.csv
+  Output    : cleaned_stock_dataset_final.csv
+
+  ROW COUNTS
+    Original raw rows        : 120,203
+    Cleaned input rows       : 120,156
+    Final audited rows       : 120,156
+    Total rows removed       : 47 (0.04%)
+    Rows retained            : 120,156
+    Rows with corrections    : 58
+
+  ISSUES DETECTED
+    Critical parse/cast errors (prev cleaning) : 0
+    Full duplicates                            : 0
+    Date+Stock duplicates                      : 0
+    Negative/zero price rows removed           : 47 (from raw)
+    Negative volume rows                       : 0
+    OHLC violations                            : 0
+    Invalid dates                              : 0
+    Cast errors                                : 0
+
+  SPECIAL RECORDS
+    Holiday markers (flat OHLC + Volume=0)     : 1182 (retained)
+    Missed holiday flags corrected             : 58
+    Incorrect holiday flags found              : 0
+    Extreme return rows (>50%, no corp action) : 2
+      - Likely data errors (>200%)             : 0
+      - Large date gaps                        : 0
+      - Require analyst review                 : 2
+    Corporate action records verified          : 3
+
+  POST-AUDIT VALIDATION
+    Missing values (req cols): 0  PASS
+    outlier_flag empty rows  : 120137 (expected — no-flag rows)
+    Neg/zero prices          : 0  PASS
+    Negative volume          : 0  PASS
+    OHLC violations          : 0  PASS
+    Full duplicates          : 0  PASS
+    Date+Stock duplicates    : 0  PASS
+    Infinite values          : 0  PASS
+    Chronological sort       : PASS
+
+  DATABASE STATUS
+    prices table in schema.sql     : EXISTS
+    dividends col in prices table  : MISSING — schema update recommended
+    symbol VARCHAR(10) length      : WARNING — tickers like ADANIENT.NS are 11 chars
+    Supabase client                : MOCK MODE (env vars not configured)
+    CSV loaded to Supabase         : NOT VERIFIED — no ingestion script found
+    Backend reads historical DB    : NO — reads live from yfinance API
+
+  ML READINESS
+    Chronological sort             : PASS
+    No ticker mixing               : PASS
+    No infinite values             : PASS
+    Holiday markers flagged        : PASS (must filter before return calc)
+    Outlier flags present          : PASS
+    Corporate actions recorded     : PASS (Dividends / Stock Splits cols)
+    Train/test split leakage       : NOT VERIFIED (split date not defined)
+
+  ISSUE LOG SUMMARY
+    PASS        : 17
+    FAIL        : 1
+    WARNING     : 61
+    Total issues: 79
+
+  OUTPUT FILES
+    cleaned_stock_dataset_final.csv
+    data_quality_audit_report.xlsx
+    data_quality_issues.csv
+    corporate_action_review.csv
+    extreme_return_review.csv
+    holiday_marker_review.csv
+    data_cleaning_summary.txt
+
+  READINESS VERDICT
+    Technically clean        : YES
+    Correctly typed          : YES
+    Structurally valid       : YES
+    Database-ready           : PARTIAL — schema needs dividends/splits cols & symbol length fix
+    EDA-ready                : YES — with holiday/outlier filters applied
+    ML-ready                 : PARTIAL — holiday filtering + outlier review + train/test split needed
+=================================================================

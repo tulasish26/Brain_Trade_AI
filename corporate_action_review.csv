@@ -1,0 +1,4 @@
+stock,date,prev_date,prev_close,current_close,daily_return_pct,dividends,stock_splits,outlier_flag_existing,calendar_gap_days,investigation_status,reason,recommendation
+ADANIENT.NS,2003-09-04,2003-09-03,0.069115,0.583329,743.9977%,1.454228,0.000000,CORPORATE_ACTION,1,CORPORATE_ACTION_DIVIDEND,"Large dividend (Div=1.4542, 2104.1% of prev_close) explains drop",CONFIRMED: large dividend in data explains price drop
+ADANIENT.NS,2004-06-28,2004-06-25,1.355538,2.839000,109.4371%,1.938970,0.000000,CORPORATE_ACTION,3,CORPORATE_ACTION_DIVIDEND,"Large dividend (Div=1.9390, 143.0% of prev_close) explains drop",CONFIRMED: large dividend in data explains price drop
+LT.NS,2006-09-28,2006-09-27,111.905434,218.322754,95.0958%,0.000000,2.000000,CORPORATE_ACTION,1,CORPORATE_ACTION_SPLIT,Stock split recorded (ratio=2.0000) — price drop consistent with split,CONFIRMED: split ratio in data explains price movement
