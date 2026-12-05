@@ -1,636 +1,429 @@
-# BrainTrade AI --- Project Plan
+# BrainTrade AI - Data Analysis and Prediction Plan
 
-> **Project title:** IBM BrainTrade AI: An AI-Assisted Stock Market Data
-> Analytics and Intelligence Platform\
-> **Development approach:** Extend the existing BrainTrade AI
-> application with IBM Bob assistance.\
-> **Primary focus:** Stock-market dataset integration, data processing,
-> quantitative analytics, interactive visualisation, and AI-assisted
-> interpretation.
+## Project Goal
 
-------------------------------------------------------------------------
+Build an end-to-end stock-market data analysis project using the cleaned
+Indian stock dataset. The project will move through data preparation,
+exploratory analysis, feature engineering, model-based prediction,
+conclusion generation, and an interactive project dashboard.
 
-## 1. Project Overview
+The final dashboard will present:
 
-BrainTrade AI is an existing stock-market analysis web application being
-extended with a stronger data-analytics capability. The work connects
-historical Indian stock-market data stored in Supabase PostgreSQL to the
-existing application, processes that data through backend services, and
-presents analytical results through interactive frontend dashboards.
-
-The platform is intended to help users explore stock performance,
-compare securities, understand historical risk and volatility, and
-interpret analytical charts. Google Gemini is used for graph-specific AI
-explanations where configured.
-
-IBM Bob is used as an AI-assisted development tool to help inspect the
-existing codebase, implement features, debug issues, and test changes.
-This wording describes the development workflow; it does not imply IBM
-ownership or sponsorship of the application.
-
-### Main objectives
-
--   Integrate the existing Supabase PostgreSQL stock dataset with
-    BrainTrade AI.
--   Retrieve historical stock data efficiently and securely.
--   Process and analyse OHLCV data using Python-based data and
-    statistical tools.
--   Provide five quantitative-analysis modules.
--   Display results through the existing interactive dashboard and
-    charts.
--   Add graph-specific Gemini explanations where the service is
-    configured.
--   Improve reliability through testing, debugging, and deployment
-    preparation.
--   Preserve the existing application architecture, UI design,
-    authentication, database structure, and unrelated working features.
-
-------------------------------------------------------------------------
-
-## 2. Existing Technology Stack
-
-The following stack has been identified or reported for the existing
-project. Exact package versions and environment-variable names should be
-checked in the repository before changes are made.
-
-  -----------------------------------------------------------------------
-  Layer                               Technology
-  ----------------------------------- -----------------------------------
-  Frontend                            React 19, Vite 8/Rolldown,
-                                      TypeScript, Tailwind CSS
-
-  Charts                              Lightweight Charts and existing
-                                      chart components
-
-  Backend                             Python, FastAPI
-
-  Database                            Supabase PostgreSQL
-
-  Data processing                     Pandas, NumPy
-
-  Machine learning                    Scikit-learn and existing
-                                      prediction components
-
-  AI insights                         Google Gemini through the
-                                      `google-genai` SDK
+- Raw and cleaned dataset summaries
+- Stock price trends
+- Returns, volatility, and risk
+- Data-quality findings
+- Prediction results and model confidence
+- Key conclusions and limitations
 
-  Development assistant               IBM Bob
+## Stage 1 - Project Setup and Data Scope
 
-  Planned deployment                  Vercel frontend, Render backend,
-                                      Supabase database
-  -----------------------------------------------------------------------
-
-**Important:** Gemini is the intended provider for graph insights. Do
-not replace it with Groq. Keep private API keys and Supabase service
-credentials on the trusted backend.
+### Objectives
 
-------------------------------------------------------------------------
+- Define the stocks, period, and target variables to analyse.
+- Identify the primary and supporting datasets.
+- Establish reproducible folders, scripts, and output names.
+- Configure environment variables only in ignored local `.env` files.
 
-## 3. Supabase Database Integration
+### Data Sources
 
-### 3.1 Existing database tables
+- `stock_price_f.csv`: original OHLCV stock-price dataset
+- `cleaned_stock_dataset.csv`: intermediate cleaned dataset
+- `cleaned_stock_dataset_final.csv`: final cleaned dataset
+- `schema.sql`: database structure
+- Supabase: optional online storage and retrieval
 
-The project uses existing Supabase tables. The integration must work
-with the existing schema; it must not recreate, delete, rename, or
-overwrite these tables.
+### Expected Outputs
 
-#### `stock`
-
-  Column           Purpose
-  ---------------- -----------------------------
-  `stock_id`       Primary key
-  `symbol`         Unique stock symbol
-  `company_name`   Company name
-  `exchange`       Exchange
-  `sector`         Sector
-  `is_active`      Whether the stock is active
-
-#### `stock_price_daily`
+- A documented list of stock symbols and date ranges
+- Dataset dimensions and column definitions
+- A clear target for each analysis or prediction task
+- A baseline environment and dependency setup
 
-  Column                Purpose
-  --------------------- ---------------------------------------------
-  `stock_id`            Foreign key to `stock`
-  `date`                Trading date; part of composite primary key
-  `open`                Opening price
-  `high`                Highest price
-  `low`                 Lowest price
-  `close`               Closing price
-  `volume`              Trading volume
-  `dividends`           Dividend information
-  `stock_splits`        Stock-split information
-  `is_holiday_marker`   Holiday marker
-  `outlier_flag`        Outlier marker
-  `daily_return_pct`    Daily percentage return
+## Stage 2 - Data Cleaning and Data Quality Validation
 
-The reported dataset size is approximately **120,156 historical records
-across 20 Indian stocks**. Recheck the live database before presenting
-this as a current count.
+### Objectives
 
-### 3.2 Integration requirements
+- Remove duplicate and malformed records.
+- Standardise dates, symbols, numbers, and column names.
+- Detect and resolve missing OHLCV values.
+- Identify invalid prices, zero-volume periods, splits, dividends, and
+  holidays.
+- Document every cleaning rule and record the number of corrected rows.
 
--   Initialise a reusable Supabase client in the backend.
--   Read credentials from environment variables; never hardcode them.
--   Keep service-role/secret credentials exclusively on the backend.
--   Fetch available stock symbols and stock metadata.
--   Fetch historical prices for a selected stock.
--   Support date-range queries and latest-price retrieval.
--   Retrieve OHLCV, dividends, and stock-split information.
--   Support multiple-stock retrieval for comparisons.
--   Use stock/date filters and pagination for large queries.
--   Handle empty results, network errors, API limits, and database
-    errors.
--   Avoid unnecessary repeated queries and respect existing Row Level
-    Security policies.
+### Cleaning Tasks
 
-### 3.3 Reported backend database modules
+- Parse dates consistently in the Indian stock-market timezone.
+- Sort each stock by date.
+- Remove exact and unintended duplicate records.
+- Validate `open`, `high`, `low`, and `close` relationships.
+- Recalculate or investigate `daily_return_pct`.
+- Treat corporate actions and split-adjusted values explicitly.
+- Mark outliers instead of silently deleting genuine market movements.
+- Preserve traceability between raw, cleaned, and final datasets.
 
--   `backend/database/supabase_client.py`
--   `backend/database/database_service.py`
+### Existing Cleaning Scripts
 
-Additional service names discussed as possible architectural
-responsibilities include stock-data retrieval and technical-indicator
-calculation modules. Verify actual filenames before documenting them as
-implemented.
+- `clean_stock_data.py`
+- `audit_stock_data.py`
 
-The reported database service uses a default page size of 500 rows and a
-maximum page size of 1,000 rows to work within Supabase/PostgREST
-response limits.
+### Expected Outputs
 
-------------------------------------------------------------------------
+- `cleaned_stock_dataset_final.csv`
+- Cleaning summary
+- Data-quality issues report
+- Corporate-action review
+- Extreme-return review
+- Holiday-marker review
+- Audit reports
 
-## 4. Quantitative Data Analytics Modules
+## Stage 3 - Exploratory Data Analysis
 
-The Recent Intel Feed was removed from the dashboard and replaced with
-five stock-performance and quantitative-analysis modules.
+### Objectives
 
-### 4.1 Historical Performance Analysis
+- Understand price movements and market behaviour across stocks.
+- Identify trends, cycles, risk, and relationships in the dataset.
+- Separate historical findings from predictions.
+- Generate visualisations that can later be embedded in the dashboard.
 
-Purpose: - Display historical price movement. - Analyse returns over a
-selected period. - Present daily-return and volume information. - Help
-users understand historical stock performance.
+### Analysis Tasks
 
-Reported endpoint:
+#### Historical performance
 
-`GET /analysis/{symbol}/historical?period=1Y`
+- Closing-price trends
+- Daily, monthly, quarterly, and annual returns
+- Cumulative return
+- Rolling average prices
+- Top gainers and top losers
 
-### 4.2 Risk and Return Analysis
+#### Risk and return
 
-Purpose: - Evaluate historical return against risk. - Display annualised
-return and annualised volatility. - Calculate risk-adjusted metrics such
-as Sharpe and Sortino ratios. - Calculate beta where a valid benchmark
-series is available.
+- Annualised return
+- Annualised volatility
+- Sharpe and Sortino ratios
+- Maximum drawdown
+- Current drawdown
+- Beta where a valid benchmark is available
 
-Reported endpoint:
+#### Comparison analysis
 
-`GET /analysis/{symbol}/risk-return?period=1Y`
+- Compare multiple stocks over the same period
+- Compare normalised performance
+- Compare volatility and downside risk
+- Compare correlations between stocks
 
-Reported calculation approaches: - Annualised return:
-`(∏(1 + rᵢ))^(252/N) − 1` - Annualised volatility:
-`σ(daily_returns) × √252` - Sharpe ratio:
-`(Annualised Return − 6.5%) / Annualised Volatility` - Sortino ratio:
-`(Annualised Return − 6.5%) / (Downside Deviation × √252)` - Beta: OLS
-regression against the configured benchmark, if benchmark data is
-available.
+#### Volume analysis
 
-The 6.5% risk-free-rate assumption should be clearly documented and
-configurable/validated before being treated as a permanent project
-assumption.
+- Average trading volume
+- Volume spikes
+- Volume-to-price relationship
+- 20-session volume strength
 
-### 4.3 Stock Comparison
+#### Volatility analysis
 
-Purpose: - Compare multiple selected stocks over a common period. -
-Present comparable performance and risk metrics. - Help users explore
-relative historical behaviour.
+- Rolling volatility
+- ATR from OHLC data
+- Volatility changes across market phases
+- Outlier periods
 
-Reported endpoint:
+### Expected Outputs
 
-`GET /analysis/compare?symbols=A,B,C&period=1Y`
+- Historical-performance charts
+- Risk-return table
+- Stock-comparison charts
+- Drawdown chart
+- Volatility chart
+- Written explanation of important observations
 
-### 4.4 Drawdown Analysis
+## Stage 4 - Feature Engineering
 
-Purpose: - Calculate the decline from a running historical peak. -
-Display maximum drawdown and current drawdown. - Help users understand
-historical downside periods and recovery.
+### Objectives
 
-Reported endpoint:
+Convert cleaned OHLCV data into model-ready features without leaking
+future information.
 
-`GET /analysis/{symbol}/drawdown?period=3Y`
+### Feature Groups
 
-Reported calculation:
+- Lagged closing prices
+- Lagged returns
+- Moving averages
+- Rolling volatility
+- Relative Strength Index
+- Average True Range
+- Volume averages and volume ratios
+- Momentum indicators
+- Calendar features
+- Corporate-action flags
 
-`Drawdown = (Price / Running Peak) − 1`
+### Model-Preparation Rules
 
-### 4.5 Volatility Analysis
+- Split data by time, not randomly.
+- Fit transformations only on training data.
+- Prevent future rows from entering training features.
+- Store exact feature definitions.
+- Record missing-feature handling.
+- Retain a hold-out test period for evaluation.
 
-Purpose: - Measure historical and rolling price variability. - Present
-volatility over a selected period. - Help users understand changes in
-stock-price risk.
+### Expected Outputs
 
-Reported endpoint:
+- Reusable feature-generation module
+- Training and test datasets
+- A documented feature dictionary
+- Train/test date ranges
 
-`GET /analysis/{symbol}/volatility?period=1Y`
+## Stage 5 - Stock Prediction and Model Evaluation
 
-Reported rolling-volatility approach:
+### Objectives
 
-`Rolling Volatility = Rolling Standard Deviation of Daily Returns × √252`
+Build transparent baseline and machine-learning models, compare their
+performance, and present honest predictions.
 
-### 4.6 Reported frontend components
+### Prediction Targets
 
--   `frontend/src/components/QuantAnalysisSection.tsx`
--   `frontend/src/components/analysis/AnalysisShared.tsx`
--   `frontend/src/components/analysis/HistoricalPerformancePanel.tsx`
--   `frontend/src/components/analysis/RiskReturnPanel.tsx`
--   `frontend/src/components/analysis/StockComparisonPanel.tsx`
--   `frontend/src/components/analysis/DrawdownPanel.tsx`
--   `frontend/src/components/analysis/VolatilityPanel.tsx`
+- Next-session closing price
+- Next-session direction: up, down, or neutral
+- Short-term expected range
+- Optional probability or confidence score
 
-The dashboard was reported to render the quantitative-analysis section
-for the selected stock. Verify the current repository and browser
-behaviour before treating every component as fully validated.
+### Recommended Models
 
-------------------------------------------------------------------------
+1. Naive previous-close baseline
+2. Moving-average baseline
+3. Linear or regularised regression
+4. Random Forest or Gradient Boosting
+5. Existing AI prediction engine
 
-## 5. Gemini Graph Insights
+The same testing period must be used for every model.
 
-### Objective
+### Evaluation Metrics
 
-Provide AI-assisted explanations for individual quantitative-analysis
-graphs, using the graph's actual analytical data as context.
+- Mean Absolute Error
+- Root Mean Squared Error
+- Directional accuracy
+- Precision and recall for direction
+- Confidence calibration
+- Maximum prediction error
 
-### Reported implementation
+### Prediction Rules
 
--   Backend service: `backend/services/graph_insights.py`
--   Backend router: `backend/routers/insights.py`
--   API: `POST /insights/graph`
--   Frontend component:
-    `frontend/src/components/analysis/InsightsPanel.tsx`
--   UI elements: `AIInsightsButton` and `InsightsDrawer`
--   Reported coverage: graph-insight buttons across 17 graphs in the
-    five analysis modules.
--   SDK: `google-genai`
--   Reported model: `gemini-3.5-flash-lite`
+- Predictions must use only information available before the target date.
+- Never present synthetic or random values as model output.
+- Show model limitations and uncertainty.
+- Mark delayed or stale data clearly.
+- Retrain only through a documented and reproducible process.
 
-The reported structured response fields include: - `summary` -
-`key_observations` - `trend_interpretation` - `risk_note` - `highlights`
+### Expected Outputs
 
-### Environment and security
+- Trained and evaluated models
+- Model-comparison table
+- Test-period prediction chart
+- Feature-importance or model-explanation output
+- Prediction endpoint and response format
 
-The code was reported as updated to accept these backend
-environment-variable names, in this priority order:
+## Stage 6 - Conclusion and Business Interpretation
 
-1.  `Gemini_APIKey`
-2.  `Gemini_API_Key`
-3.  `GEMINI_API_KEY`
+### Objectives
 
-`load_dotenv()` was added to backend startup before router imports, and
-the Gemini client is initialised lazily. `google-genai` was added to
-backend requirements.
+Convert technical findings into clear stock-market conclusions.
 
-Never commit `.env`, print secrets in logs, expose the key to the
-browser, or place the Gemini key in Vercel frontend variables. Render
-must have the correct key configured independently of the local `.env`.
+### Conclusion Topics
 
-### Reported local tests
+- Stocks with the strongest historical momentum
+- Stocks with the highest or lowest risk
+- Correlated stock groups
+- High-volatility periods
+- Maximum drawdown events
+- Volume anomalies
+- Model strengths and weaknesses
+- Conditions in which predictions are unreliable
+
+### Conclusion Rules
+
+- Separate observed data from model inference.
+- Do not provide guaranteed returns or false trading advice.
+- State the selected period, data source, and methodology.
+- Include missing-data and external-provider limitations.
+- Provide a clear investment-risk disclaimer.
+
+### Expected Outputs
+
+- Executive summary
+- Per-stock interpretation
+- Comparison findings
+- Prediction conclusion
+- Risk and limitation section
 
-A previous implementation report stated: - Python compilation checks
-passed. - A direct Gemini SDK request returned `OK`. - Historical-price,
-volatility, and drawdown graph-insight requests returned HTTP 200 using
-FastAPI TestClient and the live Gemini API.
+## Stage 7 - Project Dashboard
 
-These are **reported local test results**, not independent verification
-of the current repository or deployed application. Render and Vercel
-deployment verification remained outstanding in the report.
+### Objectives
+
+Present the complete analysis in the existing BrainTrade AI interface
+without rebuilding or changing the visual system.
+
+### Dashboard Sections
 
-------------------------------------------------------------------------
+1. Dataset overview
+   - Stock count
+   - Record count
+   - Date range
+   - Cleaning status
 
-## 6. Brain Trade Engine --- Dynamic Data Requirements
+2. Stock selector
+   - Search by symbol or company
+   - Open and close dropdown states correctly
+   - Update every panel for the selected stock
 
-The existing Brain Trade Engine modal includes: - Market Vector -
-Bullish/bearish conviction - Execution Signal - Risk Profile - Data
-Factors (Transparency) - Global Macro Catalysts
+3. Historical performance
+   - Price chart
+   - Cumulative return
+   - Volume chart
 
-The Data Factors shown include: 1. News Sentiment 2. Social Sentiment 3.
-Price Trend 4. Macro Environment 5. Volume Strength 6. Volatility (ATR)
+4. Risk and return
+   - Annualised return
+   - Volatility
+   - Sharpe and Sortino ratios
+   - Beta when available
 
-### User requirement
+5. Comparison
+   - Normalised returns
+   - Risk comparison
+   - Correlation view
 
-All factors must use real, current or accurately timestamped data and
-documented calculations. Do not show hardcoded, random, simulated,
-fabricated, or misleadingly stale values as live results. Preserve the
-existing modal layout and design.
+6. Drawdown
+   - Running peak
+   - Drawdown curve
+   - Maximum drawdown
 
-### Planned/required work
+7. Volatility
+   - Rolling volatility
+   - ATR
+   - Outlier markers
 
--   Use the configured Alpha Vantage key from the backend for supported
-    data endpoints.
--   Investigate Alpha Vantage `NEWS_SENTIMENT` for relevant stock news.
--   Calculate an aggregate news sentiment using actual article sentiment
-    and relevance scores, for example a relevance-weighted average.
--   Map Indian symbols such as `.NS` to supported provider tickers or
-    verified company-name matching; do not assume provider support.
--   Update stock-specific information when the selected symbol changes.
--   Calculate price change from actual price data.
--   Calculate volume strength from latest volume compared with a defined
-    historical average (for example, 20 trading sessions).
--   Calculate ATR from actual OHLC data, preferably using a documented
-    14-session period.
--   Retrieve macro indicators only from verified available sources and
-    show observation dates.
--   Do not label delayed or end-of-day data as real-time.
--   Do not treat news sentiment as social sentiment.
--   If no genuine social-data provider is configured, show "Unavailable"
-    or "Data source not configured."
--   If data is missing, stale, rate-limited, or unavailable, show an
-    honest status instead of a fake value.
--   Make refresh behaviour rate-limit-aware and avoid duplicate API
-    calls.
--   Make Market Vector, conviction, Execution Signal, and Risk Profile
-    reflect actual available inputs; do not generate a confident
-    BUY/SELL recommendation if essential data is missing.
+8. Prediction panel
+   - Baseline and selected-model results
+   - Predicted direction or value
+   - Confidence and evaluation metrics
+   - Data timestamp
 
-**Status:** The user requested an IBM Bob task prompt for this work. The
-complete live integration of every factor has not been confirmed. Treat
-this as a priority verification/implementation task, not as completed.
+9. AI explanation
+   - Gemini graph-specific explanation
+   - Keep the API key exclusively on the backend
+   - Explain the actual displayed chart data
 
-------------------------------------------------------------------------
+10. Final conclusions
+    - Observed findings
+    - Model findings
+    - Risks and limitations
 
-## 7. Debugging and Reliability Work
+### Dashboard Requirements
 
-### 7.1 Vite 8 / Rolldown missing-export error
+- Preserve responsive existing UI styles
+- Use loading, empty, unavailable, and error states
+- Prevent panel failures from blanking the full dashboard
+- Avoid duplicate API calls and expose refresh timestamps
+- Keep external API failures separate from model or database failures
 
-Reported root cause: - Vite 8 uses Rolldown. - `Period` was declared as
-a TypeScript type but imported as a runtime value. - The build failed
-with a `MISSING_EXPORT` error and the application showed a blank white
-screen.
-
-Reported fix: - Changed `import { Period }` to `import type { Period }`
-in five analysis panel files. - Removed an unused `PERIODS` import from
-`DrawdownPanel.tsx`.
-
-Files reported as modified: - `HistoricalPerformancePanel.tsx` -
-`RiskReturnPanel.tsx` - `StockComparisonPanel.tsx` -
-`DrawdownPanel.tsx` - `VolatilityPanel.tsx`
-
-Reported checks: - Vite build transformed 2,715 modules with zero
-errors. - `tsc --noEmit` reported zero errors. - Dev server served the
-app at `http://localhost:5173`.
-
-These results were reported by the user/IBM Bob. Re-run checks against
-the current branch before claiming current success.
-
-### 7.2 Other reliability issues previously discussed
-
--   Blank/old dashboard versions were previously associated with stale
-    or competing Vite processes. Historical process IDs are not current
-    and must not be reused.
--   A `PanelErrorBoundary` was reported as added around analysis panels
-    to prevent a panel failure from blanking the whole dashboard.
--   The stock selector dropdown was reported to have a
-    reopen-after-selection issue. A proposed fix involved independent
-    dropdown-open state, resetting the query on click, outside-click
-    handling, and Escape handling. The user later said the issue still
-    did not work; it remains unresolved unless subsequently verified.
--   Do not treat a successful build alone as proof that the browser
-    workflow works. Test the actual UI, browser console, and network
-    requests.
-
-------------------------------------------------------------------------
-
-## 8. IBM Bob Development Workflow
-
-IBM Bob has been used to: - Inspect the existing codebase and
-architecture. - Audit Supabase database integrity and data retrieval. -
-Implement backend database service functions. - Add
-quantitative-analysis API endpoints. - Build frontend analysis cards and
-detail panels. - Integrate Gemini graph insights. - Identify and fix
-build/runtime errors. - Run backend, frontend, and integration tests.
-
-The user's presentation describes the work in three stages:
-
-### Development
-
--   Supabase PostgreSQL integration.
--   Backend database services and API development.
--   Frontend quantitative-analysis components.
--   Five analysis modules and graph-specific AI insights.
-
-### Debugging
-
--   Identification of Vite 8/Rolldown `MISSING_EXPORT`.
--   Correction of TypeScript type-only imports.
--   Successful build/type-check results as reported.
-
-### Implementation
-
--   Integration of the database, backend APIs, and frontend dashboard.
--   Interactive stock-specific quantitative-analysis modules.
--   Historical performance, risk-return, stock comparison, drawdown, and
-    volatility visualisations.
-
-------------------------------------------------------------------------
-
-## 9. Deployment Plan
-
-Intended deployment architecture:
-
-  Component   Target
-  ----------- ---------------------
-  Frontend    Vercel
-  Backend     Render
-  Database    Supabase PostgreSQL
-
-### Deployment checklist
-
--   Verify frontend API base URL points to the deployed backend, not
-    localhost.
--   Configure Render CORS to allow the deployed Vercel domain.
--   Add backend secrets to Render environment variables.
--   Keep Gemini and other private API keys on Render/backend only.
--   Ensure local `.env` is not committed or deployed.
--   Install backend dependencies from `backend/requirements.txt`.
--   Verify backend health and database connectivity after deployment.
--   Test frontend-to-backend requests from the deployed Vercel site.
--   Test graph-insight requests against the deployed Render backend.
--   Check logs without exposing secrets.
-
-**Status:** The deployment target is known, but the prior report did not
-verify the deployed Render backend and Vercel frontend end-to-end.
-
-------------------------------------------------------------------------
-
-## 10. Testing and Acceptance Criteria
-
-### Database
-
--   Confirm Supabase connection.
--   Retrieve all active stock symbols.
--   Retrieve historical data for `RELIANCE.NS`.
--   Verify pagination and date filters.
--   Verify multiple-stock queries.
--   Confirm no duplicate or malformed records are introduced.
--   Confirm credentials are not exposed.
-
-### Quantitative analytics
-
--   Test at least `TCS.NS`, `RELIANCE.NS`, `INFY.NS`, and `HDFCBANK.NS`.
--   Verify historical returns, risk metrics, comparison, drawdown, and
-    volatility.
--   Validate calculations against independent sample calculations.
--   Check missing benchmark behaviour and missing-data handling.
-
-### Gemini insights
-
--   Test `POST /insights/graph`.
--   Verify valid structured responses for each supported graph type.
--   Test missing key, invalid key, provider errors, and timeouts.
--   Verify that the key never appears in frontend bundles or browser
-    responses.
-
-### Brain Trade Engine
-
--   Verify every factor is backed by a real provider response or
-    transparent calculation.
--   Check stock switching and refresh behaviour.
--   Test API limits, no-news cases, missing data, and stale data.
--   Ensure unavailable inputs do not become fabricated scores or
-    recommendations.
-
-### Frontend
-
--   Open the actual app in a browser.
--   Verify all five analysis modules render and respond to stock
-    selection.
--   Verify graph-insight drawers open and display appropriate responses.
--   Check responsive layout, console errors, and network failures.
--   Confirm existing dashboard features remain intact.
-
-### Deployment
-
--   Test the deployed frontend and backend together.
--   Verify CORS, environment variables, health checks, and API
-    connectivity.
--   Distinguish local tests from deployed tests in the final report.
-
-------------------------------------------------------------------------
-
-## 11. Current Status Summary
-
-  -----------------------------------------------------------------------
-  Area                                Status based on previous reports
-  ----------------------------------- -----------------------------------
-  Existing BrainTrade AI application  Existing project; preserve it
-
-  Supabase schema and dataset         Existing tables; about 20 stocks /
-                                      120,156 rows reported
-
-  Supabase backend service            Implementation reported; re-verify
-                                      current code and tests
-
-  Five quantitative modules           Implementation reported; re-verify
-                                      in browser
-
-  Analysis API endpoints              Implementation reported
-
-  Gemini graph insights               Local implementation and tests
-                                      reported; deployment not verified
-
-  Vite/Rolldown import fix            Fix and successful local build
-                                      reported
-
-  Brain Trade Engine real-data        Requirements defined; full
-  factors                             integration not confirmed
-
-  Stock selector reopen bug           Previously reported unresolved
-
-  Vercel + Render deployment          Planned; end-to-end deployment
-                                      verification not confirmed
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## 12. Prioritised Next Steps
-
-### Priority 1 --- Verify the current baseline
-
--   Inspect the current Git branch and working tree.
--   Run frontend build and TypeScript checks.
--   Start backend and frontend.
--   Verify the five analysis modules in the browser.
--   Verify Supabase connectivity and actual data retrieval.
-
-### Priority 2 --- Complete and verify real Brain Trade Engine data
-
--   Audit every displayed factor for hardcoded/mock values.
--   Integrate supported Alpha Vantage news and market-data endpoints.
--   Verify ticker mapping for Indian stocks.
--   Add real timestamps, source labels, rate-limit handling, and honest
-    unavailable states.
--   Confirm macro and social data sources; do not fabricate unavailable
-    data.
-
-### Priority 3 --- Validate quantitative calculations
-
--   Check annualisation assumptions and risk-free rate.
--   Confirm benchmark availability for beta calculations.
--   Verify volume and volatility calculations.
--   Ensure missing values are handled transparently.
-
-### Priority 4 --- End-to-end Gemini testing
-
--   Verify graph-specific prompts use the correct graph data.
--   Test all supported graph types.
--   Confirm backend-only key handling.
--   Verify deployed behaviour after Render configuration.
-
-### Priority 5 --- Resolve remaining UI issues
-
--   Re-test the stock selector dropdown after selecting a stock.
--   Check stale Vite processes only if the issue recurs.
--   Verify error boundaries and browser interactions.
-
-### Priority 6 --- Deploy and document
-
--   Deploy frontend to Vercel and backend to Render.
--   Configure environment variables and CORS.
--   Run deployed integration tests.
--   Record actual test evidence and final modified-file list.
-
-------------------------------------------------------------------------
-
-## 13. Project Preservation Rules
-
-These rules apply to all future development tasks:
-
-1.  Do not rebuild BrainTrade AI from scratch.
-2.  Do not redesign the existing frontend or change its visual style
-    unless explicitly requested.
-3.  Do not remove or break existing features.
-4.  Do not recreate, delete, rename, or overwrite the existing Supabase
-    tables.
-5.  Do not hardcode API keys or expose private credentials.
-6.  Do not use mock, random, fabricated, or stale values as real market
-    data.
-7.  Do not claim a feature or deployment is working without testing it.
-8.  Inspect the current implementation before editing.
-9.  Make the smallest necessary changes and reuse existing
-    services/components.
-10. Report exact files changed, tests run, results, and remaining
-    limitations.
-
-------------------------------------------------------------------------
-
-## 14. Project Outcome
-
-The intended outcome is a unified BrainTrade AI platform that connects
-historical stock-market data stored in Supabase with Python-based data
-processing, quantitative analysis, interactive React visualisations, and
-Gemini-assisted graph interpretation. It should help users understand
-historical stock performance and risk using transparent calculations and
-reliable data, while preserving the existing application.
-
-> **Documentation note:** This plan consolidates project context and
-> implementation reports shared in prior conversations. Items labelled
-> "reported" have not necessarily been independently re-tested in the
-> current workspace. Verify the live repository, database, API
-> providers, and deployment before treating those items as currently
-> complete.
+## Stage 8 - Backend API Implementation
+
+### Required Services
+
+- Dataset quality summary
+- Available-stock retrieval
+- Historical OHLCV retrieval
+- Historical-performance analysis
+- Risk-return calculation
+- Stock comparison
+- Drawdown calculation
+- Volatility and ATR calculation
+- Feature generation
+- Prediction and model evaluation
+- Graph explanation
+
+### API Reliability
+
+- Validate query parameters
+- Return consistent error objects
+- Use caching for expensive repeated calculations
+- Use provider rate-limit handling
+- Add backend health and data-source status endpoints
+- Keep secrets outside source control
+
+## Stage 9 - Testing and Validation
+
+### Data Tests
+
+- Verify raw-to-cleaned row counts
+- Verify dates and symbols
+- Verify OHLC relationships
+- Verify return and outlier calculations
+- Verify no duplicate stock/date rows
+
+### Analysis Tests
+
+- Compare calculations with independent sample calculations
+- Test at least one large-cap and one small-cap stock
+- Test missing dates and partial histories
+- Test benchmark-unavailable cases
+
+### Prediction Tests
+
+- Verify chronological splitting
+- Verify no future-data leakage
+- Compare against baseline models
+- Verify metrics for the documented test period
+
+### Frontend Tests
+
+- Build and TypeScript validation
+- Browser-console validation
+- Stock selection and repeated selection
+- Loading, error, and empty states
+- Responsive desktop and mobile layouts
+
+## Stage 10 - Deployment
+
+### Deployment Targets
+
+- Frontend: Vercel
+- Backend: Render
+- Dataset storage: Supabase or bundled cleaned dataset
+
+### Deployment Checklist
+
+- Configure backend environment variables
+- Never commit real `.env` values
+- Configure frontend API URL for the deployed backend
+- Configure CORS for the production frontend domain
+- Verify database or CSV fallback behaviour
+- Verify prediction and graph-insight endpoints
+- Test the complete dashboard over HTTPS
+- Check logs without exposing credentials
+
+## Stage 11 - Final Documentation
+
+Create final project documentation containing:
+
+- Project title and objective
+- Dataset description and cleaning methodology
+- Exploratory findings
+- Feature definitions
+- Model comparison
+- Prediction conclusions
+- Dashboard guide
+- Validation and test evidence
+- Risks and limitations
+- Setup and deployment instructions
+
+## Final Acceptance Criteria
+
+The project is complete when:
+
+- The cleaned dataset is reproducible and traceable
+- Analysis calculations are verified
+- Prediction models use chronological validation
+- Conclusions distinguish evidence from inference
+- The dashboard renders actual stored or live data honestly
+- Missing data and provider failures do not show fabricated values
+- The frontend build and backend health checks pass
+- Secrets are excluded from Git
+- Local and deployed setup instructions are accurate
