@@ -480,5 +480,4 @@ Developed as a hackathon project demonstrating the application of AI, explainabl
 If you found this project interesting, consider giving it a ⭐ on GitHub!
 
 It helps others discover the project and supports future development.
-#   B r a i n _ T r a d e _ A I  
- 
+#
