@@ -201,28 +201,55 @@ Provides:
 # 📂 Project Structure
 
 ```
-BrainTrade_AI/
-│
+brain_trade_ai/
+|
 ├── backend/
 │   ├── database/
+│   │   └── supabase_client.py
 │   ├── routers/
+│   │   ├── auth.py
+│   │   ├── news.py
+│   │   ├── predict.py
+│   │   ├── search.py
+│   │   ├── sentiment.py
+│   │   ├── social.py
+│   │   └── stock.py
+│   ├── scripts/
+│   │   └── generate_nse_data.py
 │   ├── services/
+│   │   ├── ai_engine.py
+│   │   ├── global_data.py
+│   │   ├── macro_news.py
+│   │   ├── news_data.py
+│   │   ├── search_data.py
+│   │   ├── smart_sentiment.py
+│   │   ├── social_data.py
+│   │   ├── stock_data.py
+│   │   ├── symbol_resolver.py
+│   │   └── websocket_manager.py
 │   ├── main.py
 │   ├── requirements.txt
-│   └── .env
-│
+│   └── test_yf.py
+|
 ├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── services/
 │   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── layout/
 │   │   ├── pages/
-│   │   └── App.tsx
+│   │   ├── services/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   └── main.tsx
 │   ├── package.json
 │   └── vite.config.ts
-│
+|
+├── audit_stock_data.py
+├── clean_stock_data.py
+├── .env.example
 ├── schema.sql
-│
 └── README.md
 ```
 

@@ -277,6 +277,25 @@ const Dashboard = () => {
                 <RefreshCcw size={18} className="text-red-400" /> Reboot Connection Stream
             </button>
             </motion.div>
+        ) : !stock ? (
+            <motion.div
+            key="no-stock"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="w-full flex flex-col items-center justify-center p-12 glass border-amber-500/20 rounded-3xl min-h-[60vh]"
+            >
+            <AlertCircle className="w-12 h-12 text-amber-400 mb-5" />
+            <h2 className="text-2xl font-black text-white mb-2">No market data available</h2>
+            <p className="text-neutral text-sm text-center mb-6">
+                Verify the symbol or retry when the market data connection is restored.
+            </p>
+            <button
+                onClick={() => fetchData(routeSymbol || symbol || 'TSLA', timeframe)}
+                className="px-6 py-3 bg-accent/10 hover:bg-accent/20 border border-accent/30 rounded-xl text-white font-bold"
+            >
+                Retry
+            </button>
+            </motion.div>
         ) : (
             <motion.div
             key="content"

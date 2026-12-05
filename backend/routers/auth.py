@@ -1,4 +1,5 @@
 import os
+import secrets
 from datetime import datetime, timedelta
 from typing import Optional
 import jwt
@@ -8,9 +9,7 @@ from database.supabase_client import supabase
 
 router = APIRouter()
 
-# In a real app this should be in .env and loaded via os.getenv()
-# Hardcoding a secure random string here for hackathon convenience
-SECRET_KEY = os.getenv("JWT_SECRET", "super-secret-braintrade-key-321-change-me")
+SECRET_KEY = os.getenv("JWT_SECRET") or secrets.token_hex(32)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 Days
 
